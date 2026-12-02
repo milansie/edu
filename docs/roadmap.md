@@ -36,6 +36,10 @@ Specifikace: [zadani.md](zadani.md).
 - [x] Odčítání zlomků (stejný a různý jmenovatel, typ odpovědi `value`)
 - [x] Násobení, dělení a složené zlomky (typ odpovědi `value`, vykreslení složeného zlomku, 5 úrovní)
 
+## Matematika — procenta
+
+- [x] Téma Procenta (část, celek, kolik procent, snížení, zvýšení): generátory 5 kategorií přes zlomky, slovní úlohy, 5 úrovní, postup přes 1 % + testy
+
 ## Dějepis
 
 - [x] Předmět Dějepis: kartičky z CSV (NotebookLM), téma Řím

@@ -100,6 +100,24 @@ Typ odpovědi `value` (políčka celá část – nepovinná, čitatel, jmenovat
 - **Nápověda**: při procvičování jedné kategorie je nahoře vzor a pravidlo (z pracovního listu). V režimu „Náhodně" nápověda není.
 - **Po chybě** se ukáže správná odpověď i postup (např. `120 : 5 = 24, 24 · 3 = 72`). Postup je i ve výsledku kola u chybných příkladů.
 
+## Matematika — procenta
+
+Druhé téma předmětu Matematika, generované stejně jako zlomky (přesná zlomková aritmetika, „hezká" čísla odzadu, slovní úlohy, postup po chybě, 5 úrovní). Kategorie (id mají předponu `pct-`):
+
+| Kategorie | Zadání | Odpověď |
+|---|---|---|
+| Část z celku | 20 % ze 150 = ? / „Ve třídě je 30 žáků, 10 % má brýle." | desetinné číslo (`decimal`) |
+| Celek z části | 10 % je 50. Kolik je 100 %? | desetinné číslo |
+| Kolik procent | Kolik % je 15 z 60? | počet procent bez znaku % (`decimal`) |
+| Snížení o procenta | 80 sníženo o 25 % = ? / „Mám 30 rohlíků, 10 % sním." | desetinné číslo |
+| Zvýšení o procenta | 80 zvýšeno o 25 % = ? / „Kolo stálo 4000 Kč, zdražilo o 10 %." | desetinné číslo |
+
+- **„Hezká" čísla**: generátory počítají odzadu (zvolí se procento a základ tak, aby část vyšla celá, na úrovni 5 s nejvýš 1 desetinným místem); aritmetika je přes zlomky, žádné floaty. Zhruba polovina zadání je slovní; u předmětů na kusy (rohlíky, stránky, bonbony, nálepky, kuličky, jablka, otázky) jsou všechna čísla celá, u Kč, kg, km a l smí mít výsledek na úrovni 5 1 desetinné místo.
+- **Obtížnost 1–5**: 1 = procenta 10, 25, 50, základ do 100 po desítkách; 2 = násobky 10 %, základ do 200 po desítkách; 3 = násobky 5 %, základ do 500 po pětkách; 4 = libovolné celé procento 1–99, základ do 1000; 5 = navíc 0,5 %, 2,5 %, 12,5 % a výsledky s 1 desetinným místem. Úlohy na celek mají na úrovních 4 a 5 jen násobky 5 % (na 5 navíc 0,5 %, 2,5 %, 12,5 %). Snížení je vždy pod 100 %, zvýšení nejvýš o 50 % (na úrovni 5 bez omezení).
+- **Odpověď**: typ `decimal` u všech kategorií (uznává se `,` i `.`), aby čárka na klávesnici neprozrazovala typ výsledku.
+- **Po chybě** se ukáže správná odpověď a postup přes 1 % (`1 % = 150 : 100 = 1,5`, `20 % = 1,5 · 20 = 30`; u snížení a zvýšení navíc `100 % − 25 % = 75 %`; u „kolik procent" `15 : 60 = 0,25 = 25 %`).
+- **Nápověda** (při jedné vybrané kategorii): pravidlo a vzorový příklad.
+
 ## Fyzika — hustota
 
 Příklady se generují při každém kole znovu (předmět Fyzika, postava Sir Isaac Gravitón, přezdívka Physique), dvě témata: „Hustota" a „Rychlost" (viz dále). Téma „Hustota" má kategorie:
