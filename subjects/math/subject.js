@@ -1,13 +1,15 @@
 import { shuffle } from '../../js/core/rng.js';
-import { categories } from './fractions/index.js';
+import { categories as fractionCategories } from './fractions/index.js';
+import { categories as percentCategories } from './percent/index.js';
 import { plainText } from './fractions/helpers.js';
 
-const TOPIC = 'fractions';
-const TOPICS = [{ id: TOPIC, title: 'Zlomky' }];
+const TOPICS = [{ id: 'fractions', title: 'Zlomky' }, { id: 'percent', title: 'Procenta' }];
+/** Kategorie jednotlivých témat v pořadí nabídky; id kategorií jsou unikátní napříč všemi tématy. */
+const CATEGORIES_BY_TOPIC = { fractions: fractionCategories, percent: percentCategories };
 const DEFAULT_COUNT = 10;
 const MAX_DUPLICATE_RETRIES = 20;
 
-const byId = new Map(categories.map((c) => [c.id, c]));
+const byId = new Map(Object.values(CATEGORIES_BY_TOPIC).flat().map((c) => [c.id, c]));
 
 /**
  * Adaptér předmětu matematika: příklady se generují při každém kole (`generate`), nečtou se ze souboru.
@@ -28,9 +30,9 @@ export const subject = {
     return TOPICS;
   },
 
-  /** Vrací `[{ id, title, topic }]` v pořadí pracovního listu. */
+  /** Vrací `[{ id, title, topic }]` kategorií v pořadí nabídky. */
   async loadCategories() {
-    return categories.map(({ id, title }) => ({ id, title, topic: TOPIC }));
+    return Object.entries(CATEGORIES_BY_TOPIC).flatMap(([topic, list]) => list.map(({ id, title }) => ({ id, title, topic })));
   },
 
   /** Nápověda kategorie `{ rule, example }` (vzor jako `parts`) nebo null pro neznámé id. */
