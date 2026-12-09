@@ -110,12 +110,12 @@ Druhé téma předmětu Matematika, generované stejně jako zlomky (přesná zl
 | Celek z části | 10 % je 50. Kolik je 100 %? | desetinné číslo |
 | Kolik procent | Kolik % je 15 z 60? | počet procent bez znaku % (`decimal`) |
 | Snížení o procenta | 80 sníženo o 25 % = ? / „Mám 30 rohlíků, 10 % sním." | desetinné číslo |
-| Zvýšení o procenta | 80 zvýšeno o 25 % = ? / „Kolo stálo 4000 Kč, zdražilo o 10 %." | desetinné číslo |
+| Zvýšení o procenta | 80 zvýšeno o 25 % = ? / „Mikina stála 400 Kč, zdražila o 10 %." | desetinné číslo |
 
-- **„Hezká" čísla**: generátory počítají odzadu (zvolí se procento a základ tak, aby část vyšla celá, na úrovni 5 s nejvýš 1 desetinným místem); aritmetika je přes zlomky, žádné floaty. Zhruba polovina zadání je slovní; u předmětů na kusy (rohlíky, stránky, bonbony, nálepky, kuličky, jablka, otázky) jsou všechna čísla celá, u Kč, kg, km a l smí mít výsledek na úrovni 5 1 desetinné místo.
-- **Obtížnost 1–5**: 1 = procenta 10, 25, 50, základ do 100 po desítkách; 2 = násobky 10 %, základ do 200 po desítkách; 3 = násobky 5 %, základ do 500 po pětkách; 4 = libovolné celé procento 1–99, základ do 1000; 5 = navíc 0,5 %, 2,5 %, 12,5 % a výsledky s 1 desetinným místem. Úlohy na celek mají na úrovních 4 a 5 jen násobky 5 % (na 5 navíc 0,5 %, 2,5 %, 12,5 %). Snížení je vždy pod 100 %, zvýšení nejvýš o 50 % (na úrovni 5 bez omezení).
+- **„Hezká" čísla**: generátory počítají odzadu (zvolí se procento a základ tak, aby část vyšla celá, na úrovni 5 s nejvýš 1 desetinným místem); aritmetika je přes zlomky, žádné floaty. Zhruba polovina zadání je slovní; u předmětů na kusy (rohlíky, stránky, bonbony, nálepky, kuličky, jablka, otázky) jsou všechna čísla celá, u Kč, kg, km a l smí mít výsledek na úrovni 5 1 desetinné místo. Základ je vždy násobek 10, takže 1 % základu (mezikrok postupu) má nejvýš 1 desetinné místo. Každý příběh má vlastní uvěřitelný rozsah základu (např. štěně 10–30 kg, otázky 10–50, bonbony 10–100, kapesné 20–500 Kč, mikina 100–1000 Kč); základ leží v rozsahu min(strop úrovně, strop příběhu) a procenta, pro která by v něm zbyly méně než 3 možné základy, se u příběhu nepoužijí (základ se tak neopakuje). Příběh bez vhodných čísel se přegeneruje.
+- **Obtížnost 1–5**: 1 = procenta 10, 25, 50, základ do 100 po desítkách; 2 = násobky 10 %, základ do 200 po desítkách; 3 = násobky 5 %, základ do 500 po desítkách; 4 = libovolné celé procento 1–99, základ do 1000; 5 = navíc 0,5 %, 2,5 %, 12,5 % a výsledky s 1 desetinným místem. Úlohy na celek mají na úrovních 4 a 5 jen násobky 5 % (na 5 navíc 0,5 %, 2,5 %, 12,5 %). Snížení je vždy pod 100 %, zvýšení nejvýš o 50 % (na úrovni 5 až 99 %).
 - **Odpověď**: typ `decimal` u všech kategorií (uznává se `,` i `.`), aby čárka na klávesnici neprozrazovala typ výsledku.
-- **Po chybě** se ukáže správná odpověď a postup přes 1 % (`1 % = 150 : 100 = 1,5`, `20 % = 1,5 · 20 = 30`; u snížení a zvýšení navíc `100 % − 25 % = 75 %`; u „kolik procent" `15 : 60 = 0,25 = 25 %`).
+- **Po chybě** se ukáže správná odpověď a postup přes 1 % (`1 % = 150 : 100 = 1,5`, `20 % = 1,5 · 20 = 30`; u snížení a zvýšení navíc `100 % − 25 % = 75 %`; u „kolik procent" zlomek rozšířený na jmenovatel 100: `15/60 = 25/100 = 25 %`).
 - **Nápověda** (při jedné vybrané kategorii): pravidlo a vzorový příklad.
 
 ## Fyzika — hustota
