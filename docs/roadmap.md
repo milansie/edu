@@ -39,6 +39,7 @@ Specifikace: [zadani.md](zadani.md).
 ## Matematika — procenta
 
 - [x] Téma Procenta (část, celek, kolik procent, snížení, zvýšení): generátory 5 kategorií přes zlomky, slovní úlohy, 5 úrovní, postup přes 1 % + testy
+- [x] Téma Procenta a promile: generátor procent parametrizovaný jednotkou (% / ‰), 5 kategorií v náhodné jednotce + převody % ↔ ‰, vlastní příběhy a úrovně pro promile + testy
 
 ## Dějepis
 

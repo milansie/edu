@@ -115,8 +115,23 @@ Druhé téma předmětu Matematika, generované stejně jako zlomky (přesná zl
 - **„Hezká" čísla**: generátory počítají odzadu (zvolí se procento a základ tak, aby část vyšla celá, na úrovni 5 s nejvýš 1 desetinným místem); aritmetika je přes zlomky, žádné floaty. Zhruba polovina zadání je slovní; u předmětů na kusy (rohlíky, stránky, bonbony, nálepky, kuličky, jablka, otázky) jsou všechna čísla celá, u Kč, kg, km a l smí mít výsledek na úrovni 5 1 desetinné místo. Základ je vždy násobek 10, takže 1 % základu (mezikrok postupu) má nejvýš 1 desetinné místo. Každý příběh má vlastní uvěřitelný rozsah základu (např. štěně 10–30 kg, otázky 10–50, bonbony 10–100, kapesné 20–500 Kč, mikina 100–1000 Kč); základ leží v rozsahu min(strop úrovně, strop příběhu) a procenta, pro která by v něm zbyly méně než 3 možné základy, se u příběhu nepoužijí (základ se tak neopakuje). Příběh bez vhodných čísel se přegeneruje.
 - **Obtížnost 1–5**: 1 = procenta 10, 25, 50, základ do 100 po desítkách; 2 = násobky 10 %, základ do 200 po desítkách; 3 = násobky 5 %, základ do 500 po desítkách; 4 = libovolné celé procento 1–99, základ do 1000; 5 = navíc 0,5 %, 2,5 %, 12,5 % a výsledky s 1 desetinným místem. Úlohy na celek mají na úrovních 4 a 5 jen násobky 5 % (na 5 navíc 0,5 %, 2,5 %, 12,5 %). Snížení je vždy pod 100 %, zvýšení nejvýš o 50 % (na úrovni 5 až 99 %).
 - **Odpověď**: typ `decimal` u všech kategorií (uznává se `,` i `.`), aby čárka na klávesnici neprozrazovala typ výsledku.
-- **Po chybě** se ukáže správná odpověď a postup přes 1 % (`1 % = 150 : 100 = 1,5`, `20 % = 1,5 · 20 = 30`; u snížení a zvýšení navíc `100 % − 25 % = 75 %`; u „kolik procent" zlomek rozšířený na jmenovatel 100: `15/60 = 25/100 = 25 %`).
+- **Po chybě** se ukáže správná odpověď a postup přes 1 % (`1 % = 150 : 100 = 1,5`, `20 % = 1,5 · 20 = 30`; u snížení a zvýšení navíc `100 % − 25 % = 75 %`; u „kolik procent" zlomek rozšířený nebo zkrácený na jmenovatel 100: `15/60 = 25/100 = 25 %`).
 - **Nápověda** (při jedné vybrané kategorii): pravidlo a vzorový příklad.
+
+## Matematika — procenta a promile
+
+Třetí téma předmětu Matematika („Procenta a promile“, id tématu `percent-permille`, kategorie s předponou `pm-`). Úlohy mají stejný tvar a generátor jako téma Procenta (stejná pravidla „hezkých“ čísel, postup přes 1 %), ale jednotka se u každé úlohy losuje: 50 % procenta (parametry a příběhy z tématu Procenta), 50 % promile. Téma Procenta zůstává beze změny.
+
+| Kategorie | Zadání | Odpověď |
+|---|---|---|
+| Část z celku, Celek z části, Kolik procent nebo promile, Snížení, Zvýšení | stejné typy jako u procent, v % nebo ‰ („3 ‰ z 5000 = ?“, „Kolik ‰ je 15 z 5000?“) | desetinné číslo (`decimal`), u „kolik“ bez znaku |
+| Převody % a ‰ | 25 % = ? ‰ → 250; 35 ‰ = ? % → 3,5 (směr se losuje) | desetinné číslo |
+
+- **Promile**: zápis „3 ‰“ s mezerou; slovo „promile“ se neskloňuje („Kolik promile…“). Postup stejný jako u procent: `1 ‰ = 5000 : 1000 = 5`, `3 ‰ = 5 · 3 = 15`; u „kolik promile“ `15/5000 = 3/1000 = 3 ‰`. Snížení a zvýšení se u promile počítají přes část, aby se nikde nenásobilo číslem od 1000: `1 ‰ = 5000 : 1000 = 5`, `3 ‰ = 5 · 3 = 15`, `5000 − 15 = 4985` (nápověda kategorií snížení a zvýšení učí stejný postup přes část; u procent zůstává `100 % − 25 % = 75 %`). Holá úloha na celek se ptá „Kolik je celek (1000 ‰)?“ (u procent „Kolik je 100 %?“).
+- **Základ** je u promile vždy násobek 100 (1 ‰ základu má nejvýš 1 desetinné místo), do 10000; platí pravidlo „nejméně 3 možné základy“. Předložka „ze“ se před tisíci volí podle slova před „tisíc“ (ze 6000, ze 7000, jinak z).
+- **Obtížnost ‰ (1–5)**: 1 = 1, 5, 10, 50 ‰, základ násobek 1000 do 5000; 2 = 1–10 ‰ a násobky 10 ‰ do 100 ‰; 3 = libovolné celé ‰ 1–100; 4 = libovolné celé ‰ do 999 (u části, snížení a zvýšení); u celku a „kolik promile“ jen násobky 5 ‰ do 100 ‰, aby se dělilo a krátilo malými čísly; 5 = totéž a navíc 0,5 a 2,5 ‰ a výsledky s 1 desetinným místem. Zvýšení je nejvýš o 100 ‰ (úrovně 1–3), 200 ‰ (úroveň 4) a 500 ‰ (úroveň 5). Na úrovních 4–5 je u části, snížení a zvýšení se sazbou nad 100 ‰ základ násobek 1000, takže 1 ‰ vyjde celé a násobí se jen trojcifernou sazbou („5000 sníženo o 614 ‰“: 1 ‰ = 5, 614 ‰ = 5 · 614).
+- **Příběhy ‰**: vlastní, s velkými základy (vadné součástky v továrně, obyvatelé města, sůl v mořské vodě, semínka, žáci velké školy, chybné balíky na poště, sklad obilí, přehrada); každý má rozsah základu `min`/`max` a případně `maxRate` (nejvyšší uvěřitelná sazba).
+- **Převody**: úrovně 1–2 násobky 10 % / 100 ‰, 3 celá procenta (promile násobky 10), 4 promile nedělitelná 10 (výsledek v desetinných procentech), 5 i desetinná procenta (0,5 % = 5 ‰).
 
 ## Fyzika — hustota
 
