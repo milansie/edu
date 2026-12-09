@@ -31,7 +31,7 @@ const PLAIN = {
  * sedmnáct, šedesát, sedmdesát, sto, šest set, sedm set), jinak „z“. `capital` = s velkým písmenem na začátku věty.
  * Neceločíselná hodnota má vždy „z“.
  */
-function preposition(v, capital) {
+export function preposition(v, capital) {
   const n = v.d === 1 ? v.n : 0;
   const ze = [6, 7, 16, 17].includes(n) || (n >= 60 && n < 80) || (n >= 100 && n < 200) || (n >= 600 && n < 800);
   const word = capital ? (ze ? 'Ze' : 'Z') : (ze ? 'ze' : 'z');
@@ -65,7 +65,8 @@ function stepsFor(kind, q) {
     lines.push(`1 % = ${fmtStep(q.part)} : ${fmtStep(q.rate)} = ${fmtStep(onePercent)}`);
     lines.push(`100 % = ${fmtStep(onePercent)} · 100 = ${fmtStep(q.base)}`);
   } else if (kind === 'rate') {
-    lines.push(`${fmtStep(q.part)} : ${fmtStep(q.base)} = ${fmtStep(div(q.part, q.base))} = ${pcStep(q.rate)}`);
+    const expanded = q.base.n === 100 ? '' : ` ${fmtStep(q.rate)}/100 =`;
+    lines.push(`${fmtStep(q.part)}/${fmtStep(q.base)} =${expanded} ${pcStep(q.rate)}`);
   } else {
     const sign = kind === 'decrease' ? '−' : '+';
     const left = kind === 'decrease' ? sub(HUNDRED, q.rate) : add(HUNDRED, q.rate);
@@ -85,22 +86,33 @@ function describe(category, kind, q, story) {
   return { ...item, kind, quantities: q, countable: story?.countable ?? false };
 }
 
+/** Nejmenší počet různých základů, které musí zbýt v rozsahu úrovně a příběhu, aby se procento smělo použít. */
+const MIN_BASE_CHOICES = 3;
+
 /**
  * Hodnoty úlohy sestavené odzadu: zvolí se procento podle úrovně a základ jako násobek nejmenšího čísla, pro které
- * je část (základ · procento / 100) přesně zapsatelná s nejvýš `decimals` desetinnými místy. Vrací
- * `{ base, rate, part, result }` (zlomky); nevhodnou kombinaci zahodí výjimkou `Rejected`.
+ * je část (základ · procento / 100) přesně zapsatelná s nejvýš `decimals` desetinnými místy a 1 % základu má nejvýš
+ * 1 desetinné místo (`baseStep`). Základ leží v rozsahu úrovně i příběhu (`story.min`–`story.max`, `story` může být null);
+ * procenta, pro která by v něm zbyly méně než `MIN_BASE_CHOICES` základy, se nepoužijí (základ by se pořád opakoval).
+ * Vrací `{ base, rate, part, result }` (zlomky); nevhodnou kombinaci zahodí výjimkou `Rejected`.
  */
-function pickQuantities(rng, params, kind, decimals) {
+export function pickQuantities(rng, params, kind, story) {
+  const decimals = story?.countable ? 0 : params.decimals;
   const useExtra = params.extra.length > 0 && rng() < params.extraShare;
   let percents = useExtra ? params.extra : (kind === 'whole' && params.wholePercents) || params.percents;
   if (kind === 'increase') percents = percents.filter((p) => p <= params.maxIncrease);
-  if (percents.length === 0) throw new Rejected('Žádné vhodné procento.');
-  const rate = tenths(Math.round(pick(rng, percents) * 10));
-  const ratio = div(rate, HUNDRED);
-  const step = lcm(params.baseStep, ratio.d / gcd(ratio.d, 10 ** decimals));
-  const lo = Math.max(1, Math.ceil(MIN_BASE / step));
-  const hi = Math.floor(params.maxBase / step);
-  if (hi < lo) throw new Rejected('Základ se nevejde do rozsahu úrovně.');
+  const baseMin = Math.max(MIN_BASE, story?.min ?? 0);
+  const baseMax = Math.min(params.maxBase, story?.max ?? Infinity);
+  const choices = percents.map((percent) => {
+    const rate = tenths(Math.round(percent * 10));
+    const ratio = div(rate, HUNDRED);
+    const step = lcm(params.baseStep, ratio.d / gcd(ratio.d, 10 ** decimals));
+    const lo = Math.max(1, Math.ceil(baseMin / step));
+    const hi = Math.floor(baseMax / step);
+    return { rate, ratio, step, lo, hi };
+  }).filter(({ lo, hi }) => hi - lo + 1 >= MIN_BASE_CHOICES);
+  if (choices.length === 0) throw new Rejected('Základ se nevejde do rozsahu úrovně a příběhu.');
+  const { rate, ratio, step, lo, hi } = pick(rng, choices);
   const base = { n: step * randInt(rng, lo, hi), d: 1 };
   const part = mul(base, ratio);
   const result = kind === 'decrease' ? sub(base, part) : add(base, part);
@@ -116,7 +128,7 @@ export function generateProblem(category, kind, rng, level) {
   for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
     const story = rng() < STORY_SHARE ? pick(rng, STORIES[kind]) : null;
     try {
-      const q = pickQuantities(rng, params, kind, story?.countable ? 0 : params.decimals);
+      const q = pickQuantities(rng, params, kind, story);
       return describe(category, kind, q, story);
     } catch (error) {
       if (!(error instanceof Rejected)) throw error;

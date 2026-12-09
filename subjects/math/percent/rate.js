@@ -7,8 +7,8 @@ export default {
   task: 'Spočítej, kolik procent',
   answerType: 'decimal',
   hint: {
-    rule: 'Podíl části a celku (část : celek) převeď na procenta, tedy vynásob 100. Odpověď piš jen číslem, bez znaku %.',
-    example: [text('15 z 60: 15 : 60 = 0,25 = 25 %')],
+    rule: 'Zapiš část / celek jako zlomek a uprav ho (rozšiř nebo zkrať) na jmenovatel 100, čitatel je počet procent. Odpověď piš jen číslem, bez znaku %.',
+    example: [text('15 z 60: 15/60 = 25/100 = 25 %')],
   },
 
   /** Část a celek, hledaný počet procent (nejvýš 1 desetinné místo). */

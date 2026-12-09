@@ -3,14 +3,15 @@ import assert from 'node:assert/strict';
 import { seeded } from '../../../js/core/testutil.mjs';
 import { equalsValue, formatDecimal, mul, add, sub } from '../../../js/core/fraction.js';
 import { evaluate } from '../check.js';
-import { decimalPlaces } from '../../physics/units.js';
+import { decimalPlaces, Rejected } from '../../physics/units.js';
 import { subject } from '../subject.js';
 import { categories } from './index.js';
 import { LEVELS } from './levels.js';
+import { STORIES } from './stories.js';
+import { preposition, pickQuantities } from './problem.js';
 
 const ITERATIONS = 300;
 const LEVEL_NUMBERS = [1, 2, 3, 4, 5];
-const HUNDRED = { n: 100, d: 1 };
 const category = (id) => categories.find((c) => c.id === id);
 
 /** Zavolá `fn(item, level)` pro položky všech úrovní 1–5 kategorie `id`. */
@@ -80,11 +81,13 @@ test('procenta patří do množiny úrovně, zvýšení nepřesáhne strop, sní
       if (cat.id === 'pct-decrease') assert.ok(p < 100);
     });
   }
-  for (const cat of categories) {
-    forEachItem(cat.id, 50, (item, level) => {
-      if (level < 5) assert.ok(!LEVELS[4].extra.includes(percentValue(item.quantities.rate)) || LEVELS[level - 1].percents.includes(percentValue(item.quantities.rate)));
-    });
-  }
+  const extras = new Set();
+  forEachItem('pct-part', 50, (item, level) => {
+    const p = percentValue(item.quantities.rate);
+    if (LEVELS[4].extra.includes(p)) extras.add(`${level}:${p}`);
+    if (level < 5) assert.ok(LEVELS[level - 1].percents.includes(p), `${item.id}: ${p} %`);
+  });
+  assert.deepEqual([...extras].sort(), ['5:0.5', '5:12.5', '5:2.5']);
 });
 
 test('zadání: úrovně 1–3 jen „hezká“ procenta, slovní i holé úlohy se generují', () => {
@@ -119,21 +122,16 @@ test('subject: dvě témata, unikátní id kategorií, generate a makeQuestion p
 });
 
 test('předložka: „ze“ před 6, 7, 16, 17, 60–79, 100–199, 600–799, jinak „z“', () => {
-  const ze = (n) => [6, 7, 16, 17].includes(n) || (n >= 60 && n < 80) || (n >= 100 && n < 200) || (n >= 600 && n < 800);
-  const bases = new Set();
-  for (const level of LEVEL_NUMBERS) {
-    const rng = seeded(level * 77);
-    for (let i = 0; i < 3000; i++) {
-      const item = category('pct-part').generate(rng, level);
-      const match = /^[\d,]+ % (ze?) (\d+) = \?$/.exec(item.display.prompt[0].v);
-      if (!match) continue;
-      const base = Number(match[2]);
-      bases.add(base);
-      assert.equal(match[1], ze(base) ? 'ze' : 'z', item.display.prompt[0].v);
-    }
+  const withZe = new Set([6, 7, 16, 17, ...Array.from({ length: 20 }, (_, i) => 60 + i), ...Array.from({ length: 100 }, (_, i) => 100 + i),
+    ...Array.from({ length: 200 }, (_, i) => 600 + i)]);
+  for (let n = 1; n <= 1000; n++) {
+    const word = withZe.has(n) ? 'ze' : 'z';
+    assert.equal(preposition({ n, d: 1 }, false), `${word} ${n}`);
+    assert.equal(preposition({ n, d: 1 }, true), `${word[0].toUpperCase()}${word.slice(1)} ${n}`);
   }
-  assert.ok([...bases].some(ze) && [...bases].some((n) => !ze(n)));
-  assert.ok(bases.has(60) || bases.has(150));
+  assert.equal(preposition({ n: 60, d: 1 }, false), 'ze 60');
+  assert.equal(preposition({ n: 50, d: 1 }, false), 'z 50');
+  assert.equal(preposition({ n: 125, d: 10 }, false), 'z 12,5');
 });
 
 test('počitatelné předměty: 1 kus ve 4. pádě („přečetl jsem 1 stránku“)', () => {
@@ -158,5 +156,55 @@ test('celek z části: na úrovních 4 a 5 jen násobky 5 % (na 5 navíc 0,5; 2,
       const p = percentValue(category('pct-whole').generate(rng, level).quantities.rate);
       assert.ok(p % 5 === 0 || (level === 5 && LEVELS[4].extra.includes(p)), `${p} %`);
     }
+  }
+});
+
+test('příběhy: základ leží v rozsahu příběhu i úrovně', () => {
+  let generated = 0;
+  for (const [kind, list] of Object.entries(STORIES)) {
+    for (const story of list) {
+      assert.ok(story.min <= story.max && story.min > 0);
+      for (const level of LEVEL_NUMBERS) {
+        const rng = seeded(level * 13);
+        for (let i = 0; i < 200; i++) {
+          let q;
+          try {
+            q = pickQuantities(rng, LEVELS[level - 1], kind, story);
+          } catch (error) {
+            if (error instanceof Rejected) continue;
+            throw error;
+          }
+          generated++;
+          assert.ok(q.base.n >= story.min && q.base.n <= story.max, `${kind}: ${q.base.n}`);
+          assert.ok(q.base.n <= LEVELS[level - 1].maxBase);
+        }
+      }
+    }
+  }
+  assert.ok(generated > 0);
+});
+
+test('úroveň 4: žádný základ netvoří výrazný podíl úloh', () => {
+  const counts = new Map();
+  const rng = seeded(4242);
+  const total = 6000;
+  for (let i = 0; i < total; i++) {
+    const base = categories[i % categories.length].generate(rng, 4).quantities.base.n;
+    counts.set(base, (counts.get(base) ?? 0) + 1);
+  }
+  assert.ok(Math.max(...counts.values()) / total < 0.12);
+});
+
+test('postup: 1 % základu i všechny mezikroky mají nejvýš 1 desetinné místo', () => {
+  for (const cat of categories) {
+    forEachItem(cat.id, 80, (item) => {
+      const { base, rate, part, result } = item.quantities;
+      for (const value of [base, rate, part, result, { n: base.n, d: base.d * 100 }]) {
+        assert.ok(decimalPlaces(value) <= 1, `${item.id}: ${value.n}/${value.d}`);
+      }
+      for (const step of item.display.steps) {
+        for (const [, digits] of step.matchAll(/\d+,(\d+)/g)) assert.ok(digits.length <= 1, `${item.id}: ${step}`);
+      }
+    });
   }
 });
