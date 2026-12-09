@@ -13,8 +13,10 @@ const NALEPKA = ['nálepka', 'nálepky', 'nálepek', 'nálepku'];
  * Slovní úlohy podle kategorie (`part`, `whole`, `rate`, `decrease`, `increase`). Každá úloha je
  * `{ countable, min, max, text(q, f) → věta zadání }`: `countable` = předmět se počítá na kusy (vše je celé číslo),
  * `min` a `max` = rozsah základu (celku), ve kterém je příběh uvěřitelný (strop úrovně z `LEVELS` ho dále omezuje),
+ * `maxRate` (nepovinné) = nejvyšší uvěřitelná sazba,
  * `q` = `{ base, part, rate, result }` (zlomky) a `f` = formátovače `num(v)`, `pc(v)` („20 %“), `cnt(v, tvary)`
- * („5 stránek“) a `of(v, capital)` („z 60“, „ze 150“; s `capital` s velkým písmenem na začátku věty).
+ * („5 stránek“), `of(v, capital)` („z 60“, „ze 150“; s `capital` s velkým písmenem na začátku věty)
+ * a slovo jednotky `word` („procent“ / „promile“) do otázky „Kolik …?“.
  */
 export const STORIES = {
   part: [
@@ -34,12 +36,12 @@ export const STORIES = {
     { countable: false, min: 50, max: 1000, text: (q, f) => `Do nádrže se vešlo ${f.num(q.part)} l, což je ${f.pc(q.rate)} jejího objemu. Kolik litrů se do nádrže vejde celkem?` },
   ],
   rate: [
-    { countable: true, min: 10, max: 50, text: (q, f) => `${f.of(q.base, true)} otázek jsem měl ${f.num(q.part)} správně. Kolik procent otázek jsem měl správně?` },
-    { countable: false, min: 20, max: 500, text: (q, f) => `${f.of(q.base, true)} Kč kapesného jsem utratil ${f.num(q.part)} Kč. Kolik procent kapesného jsem utratil?` },
-    { countable: true, min: 50, max: 500, text: (q, f) => `Kniha má ${f.cnt(q.base, STRANKA, true)}. Přečetl jsem ${f.cnt(q.part, STRANKA, true)}. Kolik procent knihy jsem přečetl?` },
-    { countable: false, min: 10, max: 100, text: (q, f) => `${f.of(q.base, true)} kg brambor je ${f.num(q.part)} kg zkažených. Kolik procent brambor je zkažených?` },
-    { countable: false, min: 10, max: 100, text: (q, f) => `Z trasy dlouhé ${f.num(q.base)} km jsme ušli ${f.num(q.part)} km. Kolik procent trasy jsme ušli?` },
-    { countable: true, min: 10, max: 100, text: (q, f) => `V koši bylo ${f.cnt(q.base, JABLKO)}, ${f.num(q.part)} z nich bylo červených. Kolik procent jablek bylo červených?` },
+    { countable: true, min: 10, max: 50, text: (q, f) => `${f.of(q.base, true)} otázek jsem měl ${f.num(q.part)} správně. Kolik ${f.word} otázek jsem měl správně?` },
+    { countable: false, min: 20, max: 500, text: (q, f) => `${f.of(q.base, true)} Kč kapesného jsem utratil ${f.num(q.part)} Kč. Kolik ${f.word} kapesného jsem utratil?` },
+    { countable: true, min: 50, max: 500, text: (q, f) => `Kniha má ${f.cnt(q.base, STRANKA, true)}. Přečetl jsem ${f.cnt(q.part, STRANKA, true)}. Kolik ${f.word} knihy jsem přečetl?` },
+    { countable: false, min: 10, max: 100, text: (q, f) => `${f.of(q.base, true)} kg brambor je ${f.num(q.part)} kg zkažených. Kolik ${f.word} brambor je zkažených?` },
+    { countable: false, min: 10, max: 100, text: (q, f) => `Z trasy dlouhé ${f.num(q.base)} km jsme ušli ${f.num(q.part)} km. Kolik ${f.word} trasy jsme ušli?` },
+    { countable: true, min: 10, max: 100, text: (q, f) => `V koši bylo ${f.cnt(q.base, JABLKO)}, ${f.num(q.part)} z nich bylo červených. Kolik ${f.word} jablek bylo červených?` },
   ],
   decrease: [
     { countable: true, min: 10, max: 100, text: (q, f) => `Mám ${f.cnt(q.base, ROHLIK, true)}. ${f.pc(q.rate)} z nich sním. Kolik rohlíků mi zbude?` },
@@ -50,7 +52,7 @@ export const STORIES = {
     { countable: true, min: 10, max: 100, text: (q, f) => `V pytlíku bylo ${f.cnt(q.base, BONBON)}. ${f.pc(q.rate)} z nich jsem snědl. Kolik bonbonů zbylo?` },
   ],
   increase: [
-    { countable: false, min: 100, max: 1000, text: (q, f) => `Mikina stála ${f.num(q.base)} Kč. Zdražilo o ${f.pc(q.rate)}. Kolik korun stojí teď?` },
+    { countable: false, min: 100, max: 1000, text: (q, f) => `Mikina stála ${f.num(q.base)} Kč. Zdražila o ${f.pc(q.rate)}. Kolik korun stojí teď?` },
     { countable: false, min: 10, max: 30, text: (q, f) => `Štěně vážilo ${f.num(q.base)} kg. Jeho hmotnost vzrostla o ${f.pc(q.rate)}. Kolik kilogramů váží teď?` },
     { countable: false, min: 10, max: 200, text: (q, f) => `Cyklista ujel první den ${f.num(q.base)} km. Druhý den ujel o ${f.pc(q.rate)} víc. Kolik kilometrů ujel druhý den?` },
     { countable: true, min: 10, max: 500, text: (q, f) => `Ve sbírce bylo ${f.cnt(q.base, NALEPKA)}. Počet nálepek vzrostl o ${f.pc(q.rate)}. Kolik nálepek je ve sbírce teď?` },
