@@ -1,11 +1,12 @@
 import { shuffle } from '../../js/core/rng.js';
 import { categories as fractionCategories } from './fractions/index.js';
 import { categories as percentCategories } from './percent/index.js';
+import { categories as permilleCategories } from './permille/index.js';
 import { plainText } from './fractions/helpers.js';
 
-const TOPICS = [{ id: 'fractions', title: 'Zlomky' }, { id: 'percent', title: 'Procenta' }];
+const TOPICS = [{ id: 'fractions', title: 'Zlomky' }, { id: 'percent', title: 'Procenta' }, { id: 'percent-permille', title: 'Procenta a promile' }];
 /** Kategorie jednotlivých témat v pořadí nabídky; id kategorií jsou unikátní napříč všemi tématy. */
-const CATEGORIES_BY_TOPIC = { fractions: fractionCategories, percent: percentCategories };
+const CATEGORIES_BY_TOPIC = { fractions: fractionCategories, percent: percentCategories, 'percent-permille': permilleCategories };
 const DEFAULT_COUNT = 10;
 const MAX_DUPLICATE_RETRIES = 20;
 

@@ -102,11 +102,11 @@ test('zadání: úrovně 1–3 jen „hezká“ procenta, slovní i holé úlohy
   assert.ok(seen.story > 0 && seen.plain > 0);
 });
 
-test('subject: dvě témata, unikátní id kategorií, generate a makeQuestion pro všechny úrovně', async () => {
+test('subject: tři témata, unikátní id kategorií, generate a makeQuestion pro všechny úrovně', async () => {
   const loaded = await subject.loadCategories();
   const ids = loaded.map((c) => c.id);
   assert.equal(new Set(ids).size, ids.length);
-  assert.deepEqual((await subject.loadTopics()).map((t) => t.id), ['fractions', 'percent']);
+  assert.deepEqual((await subject.loadTopics()).map((t) => t.id), ['fractions', 'percent', 'percent-permille']);
   assert.ok(categories.every((c) => loaded.find((l) => l.id === c.id).topic === 'percent'));
   assert.ok(loaded.filter((l) => l.topic === 'fractions').length > 0);
   for (const level of LEVEL_NUMBERS) {
